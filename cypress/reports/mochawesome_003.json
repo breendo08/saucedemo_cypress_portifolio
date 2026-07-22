@@ -1,0 +1,248 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 8,
+    "passes": 8,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-07-21T23:31:22.552Z",
+    "end": "2026-07-21T23:31:38.872Z",
+    "duration": 16320,
+    "testsRegistered": 8,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "4141f72e-d4dc-4232-a646-c007853f811c",
+      "title": "",
+      "fullFile": "cypress\\e2e\\produtos\\carrinho.cy.js",
+      "file": "cypress\\e2e\\produtos\\carrinho.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "73cebab9-43ba-4e7a-a908-b7fba6ea91c0",
+          "title": "Carrinho",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Exibir corretamente os itens adicionados",
+              "fullTitle": "Carrinho Exibir corretamente os itens adicionados",
+              "timedOut": null,
+              "duration": 2282,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const produtos = [];\ncy.get('.inventory_item').eq(0).then($item => {\n  produtos.push({\n    nome: $item.find('.inventory_item_name').text(),\n    preco: $item.find('.inventory_item_price').text()\n  });\n});\ncy.get('.inventory_item').eq(0).find('button').click();\ncy.get('.inventory_item').eq(1).then($item => {\n  produtos.push({\n    nome: $item.find('.inventory_item_name').text(),\n    preco: $item.find('.inventory_item_price').text()\n  });\n});\ncy.get('.inventory_item').eq(1).find('button').click();\ncy.get('.shopping_cart_link').click();\ncy.url().should('include', '/cart.html');\ncy.get('.cart_item').should('have.length', 2).then($cartItems => {\n  produtos.forEach((produto, index) => {\n    cy.wrap($cartItems.eq(index)).within(() => {\n      cy.get('.inventory_item_name').should('have.text', produto.nome);\n      cy.get('.inventory_item_price').should('have.text', produto.preco);\n      cy.get('.cart_quantity').should('have.text', '1');\n    });\n  });\n});",
+              "err": {},
+              "uuid": "9a993b8b-58ac-4ddf-9c1d-0b62ef862408",
+              "parentUUID": "73cebab9-43ba-4e7a-a908-b7fba6ea91c0",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Remover um item do carrinho e atualizar o contador",
+              "fullTitle": "Carrinho Remover um item do carrinho e atualizar o contador",
+              "timedOut": null,
+              "duration": 1766,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('.inventory_item').eq(0).find('button').click();\ncy.get('.inventory_item').eq(1).find('button').click();\ncy.get('.shopping_cart_badge').should('have.text', '2');\ncy.get('.shopping_cart_link').click();\ncy.get('.cart_item').should('have.length', 2);\ncy.get('.cart_item').first().find('button').click();\ncy.get('.cart_item').should('have.length', 1);\ncy.get('.shopping_cart_badge').should('have.text', '1');",
+              "err": {},
+              "uuid": "5ee42ee9-c286-4ab2-8009-6d9988b1f885",
+              "parentUUID": "73cebab9-43ba-4e7a-a908-b7fba6ea91c0",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Remover todos os itens e não exibir nenhum item no carrinho",
+              "fullTitle": "Carrinho Remover todos os itens e não exibir nenhum item no carrinho",
+              "timedOut": null,
+              "duration": 1369,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('.inventory_item').eq(0).find('button').click();\ncy.get('.shopping_cart_link').click();\ncy.get('.cart_item').should('have.length', 1);\ncy.get('.cart_item').find('button').click();\ncy.get('.cart_item').should('not.exist');\ncy.get('.shopping_cart_badge').should('not.exist');",
+              "err": {},
+              "uuid": "d8ca3128-c5c4-4234-aebb-ab5e6a00999e",
+              "parentUUID": "73cebab9-43ba-4e7a-a908-b7fba6ea91c0",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Exibir o carrinho vazio quando nenhum item foi adicionado",
+              "fullTitle": "Carrinho Exibir o carrinho vazio quando nenhum item foi adicionado",
+              "timedOut": null,
+              "duration": 1433,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('.shopping_cart_link').click();\ncy.url().should('include', '/cart.html');\ncy.get('.cart_item').should('not.exist');\ncy.get('.shopping_cart_badge').should('not.exist');",
+              "err": {},
+              "uuid": "a2a95217-057a-40ad-8c84-af1a45e13d97",
+              "parentUUID": "73cebab9-43ba-4e7a-a908-b7fba6ea91c0",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Retornar para o inventário ao clicar em \"Continue Shopping\"",
+              "fullTitle": "Carrinho Retornar para o inventário ao clicar em \"Continue Shopping\"",
+              "timedOut": null,
+              "duration": 1336,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('.inventory_item').eq(0).find('button').click();\ncy.get('.shopping_cart_link').click();\ncy.url().should('include', '/cart.html');\ncy.get('[data-test=\"continue-shopping\"]').click();\ncy.url().should('include', '/inventory.html');\ncy.get('.inventory_list').should('be.visible');",
+              "err": {},
+              "uuid": "e2f55780-6339-4112-a664-7c6cfb6ea337",
+              "parentUUID": "73cebab9-43ba-4e7a-a908-b7fba6ea91c0",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Navegar para o formulário de checkout ao clicar em \"Checkout\"",
+              "fullTitle": "Carrinho Navegar para o formulário de checkout ao clicar em \"Checkout\"",
+              "timedOut": null,
+              "duration": 1452,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('.inventory_item').eq(0).find('button').click();\ncy.get('.shopping_cart_link').click();\ncy.url().should('include', '/cart.html');\ncy.get('[data-test=\"checkout\"]').click();\ncy.url().should('include', '/checkout-step-one.html');\ncy.get('#first-name').should('be.visible');",
+              "err": {},
+              "uuid": "e6307962-f3ce-4b53-8589-ee554a774339",
+              "parentUUID": "73cebab9-43ba-4e7a-a908-b7fba6ea91c0",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Não permitir checkout com o carrinho vazio",
+              "fullTitle": "Carrinho Não permitir checkout com o carrinho vazio",
+              "timedOut": null,
+              "duration": 1211,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('.shopping_cart_link').click();\ncy.get('.cart_item').should('not.exist');\ncy.get('[data-test=\"checkout\"]').click();\ncy.url().should('include', '/checkout-step-one.html');",
+              "err": {},
+              "uuid": "845124e1-43f2-494e-a8d9-ad03ed5f571a",
+              "parentUUID": "73cebab9-43ba-4e7a-a908-b7fba6ea91c0",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Manter os itens no carrinho ao navegar entre carrinho e inventário",
+              "fullTitle": "Carrinho Manter os itens no carrinho ao navegar entre carrinho e inventário",
+              "timedOut": null,
+              "duration": 1707,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('.inventory_item').eq(0).find('button').click();\ncy.get('.shopping_cart_link').click();\ncy.get('.cart_item').should('have.length', 1);\ncy.get('[data-test=\"continue-shopping\"]').click();\ncy.get('.shopping_cart_badge').should('have.text', '1');\ncy.get('.shopping_cart_link').click();\ncy.get('.cart_item').should('have.length', 1);",
+              "err": {},
+              "uuid": "f8eca7f6-11aa-4fb7-b7cd-c63866ab38b6",
+              "parentUUID": "73cebab9-43ba-4e7a-a908-b7fba6ea91c0",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "9a993b8b-58ac-4ddf-9c1d-0b62ef862408",
+            "5ee42ee9-c286-4ab2-8009-6d9988b1f885",
+            "d8ca3128-c5c4-4234-aebb-ab5e6a00999e",
+            "a2a95217-057a-40ad-8c84-af1a45e13d97",
+            "e2f55780-6339-4112-a664-7c6cfb6ea337",
+            "e6307962-f3ce-4b53-8589-ee554a774339",
+            "845124e1-43f2-494e-a8d9-ad03ed5f571a",
+            "f8eca7f6-11aa-4fb7-b7cd-c63866ab38b6"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 12556,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reporterEnabled": "cypress-mochawesome-reporter, mocha-junit-reporter",
+        "mochaJunitReporterOptions": {
+          "mochaFile": "cypress/reports/junit/results-[hash].xml"
+        },
+        "cypressMochawesomeReporterReporterOptions": {
+          "charts": true,
+          "reportPageTitle": "Relatório de testes",
+          "embeddedScreenshots": true,
+          "inlineAssets": true
+        },
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
