@@ -8,6 +8,8 @@ Suíte de testes automatizados end-to-end para o e-commerce de demonstração [S
 ![GitHub Actions](https://github.com/breendo08/saucedemo_cypress_portifolio/actions/workflows/cy.yml/badge.svg)
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 
+![Relatório de testes — 58 testes, 100% de aprovação](relatorio-testes-saucedemo.png)
+
 ---
 
 ##  Sobre o projeto
