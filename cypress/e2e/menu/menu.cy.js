@@ -115,13 +115,14 @@ describe('Menu Lateral', () => {
       .and('contain.text', 'You can only access');
   });
 
-  it('Exibir os 4 links esperados no menu, na ordem correta', () => {
+  it('Exibir os 5 links esperados no menu, na ordem correta', () => {
     cy.get('#react-burger-menu-btn').click();
 
     cy.get('.bm-item-list a').then(($links) => {
       const ids = [...$links].map((el) => el.id);
       expect(ids).to.deep.equal([
         'inventory_sidebar_link',
+        'dynamic_catalog_sidebar_link',
         'about_sidebar_link',
         'logout_sidebar_link',
         'reset_sidebar_link',
